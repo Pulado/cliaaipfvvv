@@ -1,49 +1,63 @@
-const telas = document.querySelectorAll('.tela');
-const botaoProximo = document.getElementById('proximo');
-const botaoSim = document.getElementById('sim');
-const botaoNao = document.getElementById('nao');
-const chuva = document.getElementById('chuva-coracoes');
 
-function mostrarTela(id) {
-  telas.forEach(tela => tela.classList.toggle('ativa', tela.id === id));
+function proximaPagina() {
+    document.getElementById('pagina1').classList.remove('ativa');
+    document.getElementById('pagina2').classList.add('ativa');
 }
 
-botaoProximo.addEventListener('click', () => mostrarTela('pergunta'));
+function aceitou() {
+    document.getElementById('pagina2').classList.remove('ativa');
+    document.getElementById('pagina3').classList.add('ativa');
 
-// O botão "não" muda para uma posição aleatória dentro da janela.
-botaoNao.addEventListener('click', fugir);
-botaoNao.addEventListener('mouseenter', fugir);
+    iniciarCoracoes();
+}
+
 function fugir() {
-  const margem = 18;
-  const largura = botaoNao.offsetWidth;
-  const altura = botaoNao.offsetHeight;
-  const x = margem + Math.random() * Math.max(0, window.innerWidth - largura - margem * 2);
-  const y = margem + Math.random() * Math.max(0, window.innerHeight - altura - margem * 2);
-  botaoNao.style.position = 'fixed';
-  botaoNao.style.left = `${x}px`;
-  botaoNao.style.top = `${y}px`;
-  botaoNao.style.zIndex = '20';
+    const botao = document.getElementById('botaoNao');
+
+    // Coloca o botão em posição aleatória na tela
+    botao.style.position = 'fixed';
+
+    const margem = 15;
+
+    const largura = botao.offsetWidth;
+    const altura = botao.offsetHeight;
+
+    const maxX = window.innerWidth - largura - margem;
+    const maxY = window.innerHeight - altura - margem;
+
+    const x = margem + Math.random() * Math.max(0, maxX - margem);
+    const y = margem + Math.random() * Math.max(0, maxY - margem);
+
+    botao.style.left = x + 'px';
+    botao.style.top = y + 'px';
+    botao.style.zIndex = '999';
 }
 
-botaoSim.addEventListener('click', () => {
-  botaoNao.style.position = '';
-  botaoNao.style.left = '';
-  botaoNao.style.top = '';
-  mostrarTela('final');
-  criarCoracoes();
-});
+function iniciarCoracoes() {
+    const container = document.getElementById('coracoes');
 
-function criarCoracoes() {
-  chuva.innerHTML = '';
-  const simbolos = ['💗', '💖', '💕', '💘', '❤️', '💞'];
-  for (let i = 0; i < 48; i++) {
-    const coracao = document.createElement('span');
-    coracao.className = 'coracao';
-    coracao.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
-    coracao.style.left = `${Math.random() * 100}%`;
-    coracao.style.fontSize = `${16 + Math.random() * 25}px`;
-    coracao.style.animationDuration = `${4 + Math.random() * 6}s`;
-    coracao.style.animationDelay = `${Math.random() * 5}s`;
-    chuva.appendChild(coracao);
-  }
+    function criarCoracao() {
+        const coracao = document.createElement('div');
+
+        coracao.classList.add('coracao');
+        coracao.innerHTML = '❤️';
+
+        coracao.style.left = Math.random() * 100 + '%';
+        coracao.style.fontSize = (15 + Math.random() * 25) + 'px';
+        coracao.style.animationDuration = (3 + Math.random() * 4) + 's';
+
+        container.appendChild(coracao);
+
+        setTimeout(() => {
+            coracao.remove();
+        }, 7000);
+    }
+
+    // Corações iniciais
+    for (let i = 0; i < 25; i++) {
+        setTimeout(criarCoracao, i * 100);
+    }
+
+    // Continua criando corações
+    setInterval(criarCoracao, 250);
 }
