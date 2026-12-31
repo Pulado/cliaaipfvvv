@@ -1,50 +1,69 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff0f5">
-  <title>Um pedido especial 💗</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffe4ec">
+    <title>Me desculpa? ❤️</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="app">
-    <section class="tela ativa" id="inicio" aria-labelledby="titulo-inicio">
-      <div class="cartao">
-        <div class="decoracao">💌</div>
-        <p class="sobretitulo">Tenho uma coisinha pra te falar...</p>
-        <h1 id="titulo-inicio">Me desculpa? 🥺</h1>
-        <p class="mensagem">Eu queria te pedir desculpas por ter te deixado brava. Não foi minha intenção, de verdade. Se eu fiz ou falei alguma coisa que te magoou, me perdoa. Você é muito especial pra mim e eu não gosto de ficar assim com você. 💗</p>
-        <p class="mensagem pequena">Prometo tentar não fazer isso de novo (e vou me esforçar de verdade!).</p>
-        <button class="botao principal" id="proximo">Próximo <span>➜</span></button>
-      </div>
-    </section>
 
-    <section class="tela" id="pergunta" aria-labelledby="titulo-pergunta">
-      <div class="cartao cartao-pergunta">
-        <div class="decoracao">🥹💗</div>
-        <p class="sobretitulo">Agora me responde uma coisa...</p>
-        <h1 id="titulo-pergunta">Você me desculpa?</h1>
-        <p class="mensagem">Pensa com carinho, vai... 👉👈</p>
-        <div class="botoes-resposta">
-          <button class="botao sim" id="sim">SIM! 💖</button>
-          <button class="botao nao" id="nao">Não 😠</button>
+    <!-- PRIMEIRA TELA -->
+    <section id="pagina1" class="pagina ativa">
+        <div class="card">
+            <div class="emoji">🥺💗</div>
+            <h1>Me desculpa?</h1>
+
+            <p>
+                Eu queria te pedir desculpas por ter te deixado brava.
+                Não foi minha intenção te chatear, de verdade.
+                Se fiz alguma coisa que te deixou triste,
+                me perdoa. Nunca foi minha intenção!
+            </p>
+
+            <p class="destaque">Você é muito especial para mim! ❤️</p>
+
+            <button class="botao" onclick="proximaPagina()">
+                Próximo 💕
+            </button>
         </div>
-      </div>
     </section>
 
-    <section class="tela tela-final" id="final" aria-labelledby="titulo-final">
-      <div class="chuva-coracoes" id="chuva-coracoes" aria-hidden="true"></div>
-      <div class="cartao cartao-final">
-        <p class="sobretitulo">EU SABIAAA!!</p>
-        <h1 id="titulo-final">EBAAAAA! 💗</h1>
-        <p class="mensagem">Obrigado por me desculpar! Você é incrível! 🥰</p>
-        <div class="gato-wrap"><img src="img/gatinho-dancando.svg" alt="Desenho de um gatinho fofo dançando"></div>
-        <p class="mensagem pequena">Prometo compensar você com muitos sorrisos!</p>
-        <div class="assinatura">Com carinho, 💕</div>
-      </div>
+    <!-- SEGUNDA TELA -->
+    <section id="pagina2" class="pagina">
+        <div class="card">
+            <div class="emoji">👉👈</div>
+            <h1>Você me desculpa?</h1>
+            <p>Prometo tentar não te deixar brava novamente! 🥹</p>
+
+            <div class="botoes">
+                <button class="botao sim" onclick="aceitou()">
+                    SIM ❤️
+                </button>
+
+                <button id="botaoNao" class="botao nao" onclick="fugir()">
+                    NÃO 😠
+                </button>
+            </div>
+        </div>
     </section>
-  </main>
-  <script src="js/script.js"></script>
+
+    <!-- TERCEIRA TELA -->
+    <section id="pagina3" class="pagina">
+        <div id="coracoes"></div>
+
+        <div class="final">
+            <h1>EBAAAAA! ❤️</h1>
+            <p>Eu sabia que você ia me perdoar!</p>
+
+            <img src="img/gatinho-dancando.svg" alt="Gatinho dançando" class="gato">
+
+            <h2>Te adoro! 💗</h2>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
 </body>
 </html>
